@@ -36,7 +36,9 @@ while you answer by playing a card out of **his**.
   Squall adds hull damage, Still Air kills the trump bonus. The weather
   plaque sits on the table ledger, so you can read it before you commit.
 - **♬ A bright storybook harbor** — cream paper, sea teal, coral and
-  lantern gold; hand-drawn SVG suit marks, diegetic plaques for every label
+  lantern gold; twelve procedural SVG captain portraits (bandanas,
+  eyepatches, a gilded tricorn, one crown), layered card art with counted
+  rank pips, bunting over a wooden table, diegetic plaques for every label
   (the ledger, the tide clock, the swapped-hand signs), synthesized
   WebAudio card slaps and gull cries, no libraries and no network.
 
@@ -72,6 +74,6 @@ cd game && python3 -m http.server 8080   # then open http://localhost:8080
 Add `?seed=12345` for a repeatable voyage. Source is split into one-job ES
 modules under `game/src/` — the sixty-card catalog, the DOM-free
 swapped-hands engine (play-testable in Node), renderers per screen, sound,
-and deterministic screenshot scenes (`?shot=cover|title|draft|victory`).
+and deterministic screenshot scenes (`?shot=cover|title|loss|victory`, plus `draft`).
 
 MIT licensed. Built for the make.fun *Best Card Game* bounty.

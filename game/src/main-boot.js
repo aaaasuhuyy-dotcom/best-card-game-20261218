@@ -1,6 +1,6 @@
 // Boot, input, and the four deterministic screenshot scenes (?shot=…).
 // Scene 1 is the cover: a trick mid-betrayal, both swapped hands face-up.
-import { buildSixtyCardDeck, CHARMS, WEATHERS } from './card-catalog-sixty.js';
+import { buildSixtyCardDeck, CAPTAINS, CHARMS, WEATHERS } from './card-catalog-sixty.js';
 import { newVoyage, startDuel, playTrick, nextTrick, draftCharm } from './swapped-hands-engine.js';
 import { renderTitle, renderTable } from './render-gilded-gull.js';
 import { renderDraft, renderVictory, renderLoss } from './render-draft-and-endings.js';
@@ -108,7 +108,18 @@ function stageVictory() {
   state.screen = 'victory';
 }
 
+function stageLoss() {
+  // A real loss screen: Mother Tempest (captain 11 of 12) played your own
+  // hand against you and won 4 tricks to 3.
+  state.captainIndex = 10;
+  state.charms = ['brass-compass', 'spyglass', 'storm-knot', 'barnacle-shield', 'sailcloth-patch'];
+  state.doubloons = 88; state.tricksWon = 41; state.duelsWon = 10;
+  state.lastResult = { won: false, captain: CAPTAINS[10], tricksMine: 3, tricksHis: 4, myHull: 0, hisHull: 17 };
+  state.screen = 'loss';
+}
+
 if (shot === 'cover') stageCover();
+else if (shot === 'loss') stageLoss();
 else if (shot === 'draft') stageDraft();
 else if (shot === 'victory') stageVictory();
 else if (shot === 'title') state.screen = 'title';

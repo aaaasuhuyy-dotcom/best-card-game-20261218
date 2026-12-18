@@ -15,6 +15,22 @@ export const RANKS = [
   'Mate', 'Quartermaster', 'Navigator', 'First Mate', 'Captain', 'Admiral',
 ];
 
+// One flavor line per rank — every card face in the deck reads differently.
+export const RANK_FLAVOR = [
+  'Sweeps the deck, dreams of storms.',
+  'Knows every rope by its creak.',
+  'Climbs where gulls fear to perch.',
+  'Spots trouble three tides out.',
+  'Soup so good, mutinies pause.',
+  'Whistles orders through the gale.',
+  'Keeps the crew honest. Mostly.',
+  'Counts doubloons in his sleep.',
+  'Reads the stars like street signs.',
+  'One step from the big hat.',
+  'The whole harbor salutes.',
+  'Even the tide asks permission.',
+];
+
 // The twelve harbor wonders: special cards with a rule each. `power` is the
 // value they fight with; `trick` names the rule the swapped-hands engine runs.
 export const WONDERS = [
@@ -39,9 +55,7 @@ export function buildSixtyCardDeck() {
       deck.push({
         id: `${suit.id}-${i + 1}`, suit: suit.id, rank: i + 1, power: i + 1,
         name: `${rankName} of ${suit.name}`, short: rankName, wonder: null,
-        text: i + 1 >= 11 ? 'A face the whole harbor salutes.'
-          : i + 1 >= 8 ? 'Steady hands, steady trick.'
-          : 'Small card, honest work.',
+        text: RANK_FLAVOR[i],
       });
     });
   }
