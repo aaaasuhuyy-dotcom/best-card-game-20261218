@@ -1,6 +1,6 @@
 // Boot, input, and the four deterministic screenshot scenes (?shot=…).
 // Scene 1 is the cover: a trick mid-betrayal, both swapped hands face-up.
-import { buildSixtyCardDeck, CHARMS } from './card-catalog-sixty.js';
+import { buildSixtyCardDeck, CHARMS, WEATHERS } from './card-catalog-sixty.js';
 import { newVoyage, startDuel, playTrick, nextTrick, draftCharm } from './swapped-hands-engine.js';
 import { renderTitle, renderTable } from './render-gilded-gull.js';
 import { renderDraft, renderVictory, renderLoss } from './render-draft-and-endings.js';
@@ -72,13 +72,14 @@ window.addEventListener('keydown', (event) => {
 // --- Screenshot scenes: staged with real engine state, real renders. ---
 function stageCover() {
   state.captainIndex = 9; // The Gilded Gull himself
-  state.charms = ['brass-compass', 'coin-purse', 'spyglass'];
+  state.charms = ['brass-compass', 'harbor-bell', 'spyglass'];
   state.doubloons = 47;
   startDuel(state);
   const deck = buildSixtyCardDeck();
   const pick = (id) => deck.find((c) => c.id === id);
   const duel = state.duel;
   duel.trick = 4; duel.trump = 'lantern'; duel.tricksMine = 2; duel.tricksHis = 1;
+  duel.weather = WEATHERS.find((w) => w.id === 'golden-hour');
   duel.myHull = 24; duel.hisHull = 19;
   duel.hisHand = [pick('lantern-11'), pick('gull-9'), pick('wonder-5'), pick('shell-12'), pick('anchor-7'), pick('wonder-1')];
   duel.myHand = [pick('wonder-0'), pick('anchor-12'), pick('gull-11'), pick('shell-8'), pick('lantern-6')];
@@ -87,15 +88,15 @@ function stageCover() {
   duel.playedByCaptain = pick('gull-12');
   duel.phase = 'reveal';
   duel.banner = 'HE PLAYED THE ADMIRAL OF GULLS FROM YOUR HAND — AND STILL LOST THE TRICK!';
-  duel.lastReport = { winner: 'me', myPower: 18, hisPower: 12 };
-  state.log = [duel.banner, 'Trump Lanterns +4 · Brass Compass +2 · the Mirror is still in his hand…'];
+  duel.lastReport = { winner: 'me', myPower: 19, hisPower: 12 };
+  state.log = [duel.banner, '☀ Golden Hour +4 doubloons · Trump Lanterns +4 · the Mirror is still in his hand…'];
 }
 
 function stageDraft() {
   state.captainIndex = 4;
   state.charms = ['gull-feather', 'oak-plank'];
   state.doubloons = 63;
-  state.draftOffer = [CHARMS[7], CHARMS[9], CHARMS[13]]; // Spyglass, Storm Knot, Sharp Beak
+  state.draftOffer = [CHARMS[7], CHARMS[22], CHARMS[23]]; // Spyglass, Harbor Bell, Powder Keg
   state.lastResult = { won: true, captain: { name: 'Sister Sails' }, tricksMine: 5, tricksHis: 2 };
   state.screen = 'draft';
 }

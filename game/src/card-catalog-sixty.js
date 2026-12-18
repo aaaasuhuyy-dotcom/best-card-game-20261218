@@ -1,6 +1,7 @@
 // The Gilded Gull — every countable thing in the harbor, in one ledger.
 // 60 cards (4 suits x 12 ranks + 12 harbor wonders), 12 captains on the
-// ladder, 18 charms to draft. The cover chips quote these exact counts.
+// ladder, 24 charms to draft, 8 harbor weathers. The cover chips quote
+// these exact counts.
 
 export const SUITS = [
   { id: 'gull',    name: 'Gulls',    color: '#ff6b57', deep: '#c73e2c', motto: 'quick wings, quicker tongues' },
@@ -70,7 +71,7 @@ export const CAPTAINS = [
   { name: 'King Undertow',      title: 'the Last Captain',       hull: 48, skill: 0.94, trait: 'armored', hue: '#023047', line: 'Give me your hand. I will give you the deep.' },
 ];
 
-// Eighteen charms, drafted one at a time between duels.
+// Twenty-four charms, drafted one at a time between duels.
 export const CHARMS = [
   { id: 'brass-compass', name: 'Brass Compass',   glyph: '✦', text: '+2 power when you play a Lantern.' },
   { id: 'gull-feather',  name: 'Gull Feather',    glyph: '∿', text: '+2 power when you play a Gull.' },
@@ -90,6 +91,25 @@ export const CHARMS = [
   { id: 'golden-egg',    name: 'Golden Egg',      glyph: '⬤', text: 'Start each duel with 10 doubloons.' },
   { id: 'mirror-polish', name: 'Mirror Polish',   glyph: '◇', text: 'Mermaid\u2019s Mirror also steals 3 doubloons.' },
   { id: 'captains-hat',  name: 'Captain\u2019s Hat', glyph: '♛', text: 'The captain picks 10% worse from your hand.' },
+  { id: 'barnacle-shield', name: 'Barnacle Shield', glyph: '⛨', text: 'The first hull damage each duel is turned aside.' },
+  { id: 'doubloon-dice', name: 'Doubloon Dice',   glyph: '⚄', text: '+3 doubloons at the start of every tide.' },
+  { id: 'sailcloth-patch', name: 'Sailcloth Patch', glyph: '✚', text: 'Mend 2 hull whenever you win a trick.' },
+  { id: 'kings-ransom',  name: 'King\u2019s Ransom',  glyph: '♔', text: 'Winning a trick with a wonder pays +5 doubloons.' },
+  { id: 'harbor-bell',   name: 'Harbor Bell',     glyph: '🔔', text: 'Every card you play gains +1 power.' },
+  { id: 'powder-keg',    name: 'Powder Keg',      glyph: '✸', text: 'Winning by 6+ power deals +3 hull damage.' },
+];
+
+// Eight harbor weathers: one rolls in each tide and bends the trick.
+// `short` is the diegetic plaque text on the table ledger.
+export const WEATHERS = [
+  { id: 'following-wind', name: 'Following Wind', glyph: '≫', short: 'your card +2',       text: 'A fair wind fills your sails: your card gains +2 power.' },
+  { id: 'headwind',       name: 'Headwind',       glyph: '≪', short: "captain's card +1",  text: 'The wind favors the captain: his card gains +1 power.' },
+  { id: 'golden-hour',    name: 'Golden Hour',    glyph: '☀', short: '+4 doubloons',       text: 'Lanterns gild the water: this trick pays +4 doubloons.' },
+  { id: 'squall',         name: 'Squall',         glyph: '⚡', short: 'winner +1 damage',   text: 'A harbor squall: the trick winner deals +1 hull damage.' },
+  { id: 'glass-sea',      name: 'Glass Sea',      glyph: '≈', short: 'weaker card +2',     text: 'Mirror-calm water: the weaker card gains +2 power.' },
+  { id: 'foghorn',        name: 'Foghorn',        glyph: '♫', short: 'wonders +2',         text: 'The foghorn booms: wonder cards gain +2 power.' },
+  { id: 'spring-tide',    name: 'Spring Tide',    glyph: '≋', short: 'both mend 1',        text: 'A kind spring tide: both hulls mend by 1.' },
+  { id: 'still-air',      name: 'Still Air',      glyph: '○', short: 'trump: no bonus',    text: 'Dead calm over the harbor: trump gives no bonus.' },
 ];
 
 export const TRICKS_PER_DUEL = 7;

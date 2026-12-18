@@ -27,9 +27,14 @@ while you answer by playing a card out of **his**.
   King Undertow, each sharper at picking from your hand and bending a rule:
   taxes, fog, armor, greed. Seven tides a duel; crack their hull or win
   more tricks.
-- **✦ 18 charms to draft** — win a duel, draft one of three: a Spyglass that
+- **✦ 24 charms to draft** — win a duel, draft one of three: a Spyglass that
   marks the card he will play from your hand, a Storm Knot for +6 trump,
-  Deep Pockets for six-card hands, a Captain's Hat that makes him sloppier.
+  Deep Pockets for six-card hands, a Barnacle Shield that turns aside the
+  first damage each duel, a Powder Keg for blowout tricks.
+- **☀ 8 harbor weathers** — one rolls in every tide and bends the trick:
+  a Following Wind lifts your card, a Golden Hour gilds the doubloons, a
+  Squall adds hull damage, Still Air kills the trump bonus. The weather
+  plaque sits on the table ledger, so you can read it before you commit.
 - **♬ A bright storybook harbor** — cream paper, sea teal, coral and
   lantern gold; hand-drawn SVG suit marks, diegetic plaques for every label
   (the ledger, the tide clock, the swapped-hand signs), synthesized
@@ -40,7 +45,8 @@ while you answer by playing a card out of **his**.
 1. **Read both hands.** His hand (top, green sign) is yours to play; your
    hand (bottom, red sign) is his. Nothing is hidden.
 2. **Click a card in the captain's hand** (or press `1`–`6`). He answers
-   with a card from your hand. Higher power wins the trick; trump is +4.
+   with a card from your hand. Higher power wins the trick; trump is +4,
+   and the tide's harbor weather bends the numbers — check its plaque.
 3. The winner deals hull damage and pockets doubloons. After **7 tides**
    (or a cracked hull) the duel ends.
 4. **Draft a charm**, climb the ladder, sink all **12 captains**.

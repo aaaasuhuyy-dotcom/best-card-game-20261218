@@ -21,7 +21,7 @@ export function renderDraft(state) {
   return `<div class="backdrop plain"></div><main class="screen draft-screen">
     <div class="house-sign">⚓ THE GILDED GULL ⚓<small>the charm table</small></div>
     <h2 class="screen-title">${esc(r.captain.name)} is sunk! <span>${r.tricksMine}–${r.tricksHis} tricks · ◉ ${state.doubloons} doubloons</span></h2>
-    <p class="tagline">Draft <strong>one of 18 harbor charms</strong>, then sit down across from
+    <p class="tagline">Draft <strong>one of 24 harbor charms</strong>, then sit down across from
     <strong>${esc(next.name)}</strong> ${esc(next.title)} — he will play your hand next.</p>
     <div class="draft-row">${state.draftOffer.map((c, i) => `
       <button type="button" class="charm-card" data-draft="${c.id}">
@@ -43,7 +43,7 @@ export function renderVictory(state) {
     <p class="tagline">King Undertow played your hand beautifully — and still went down.
     The harbor is yours: <strong>◉ ${state.doubloons} doubloons</strong>,
     <strong>${state.tricksWon} tricks won</strong>, <strong>${state.charms.length} charms</strong> on your belt.</p>
-    <div class="scale-plaque">60 CARDS · 12 CAPTAINS SUNK · 18 CHARMS · 7 TIDES A DUEL</div>
+    <div class="scale-plaque">60 CARDS · 12 CAPTAINS SUNK · 24 CHARMS · 8 WEATHERS · 7 TIDES</div>
     ${ladderHtml(state)}
     <button type="button" class="big-button" data-action="restart">SAIL AGAIN ⏎</button>
   </main>`;
@@ -58,7 +58,7 @@ export function renderLoss(state) {
     <p class="tagline">He played <strong>your own hand</strong> against you, ${r.tricksHis} tricks to ${r.tricksMine}.
     You reached captain <strong>${state.captainIndex + 1} of 12</strong> with ◉ ${state.doubloons} doubloons
     and ${state.charms.length} charms. The tide always comes back in.</p>
-    <div class="scale-plaque">60 CARDS · 12 CAPTAINS · 18 CHARMS · 7 TIDES A DUEL</div>
+    <div class="scale-plaque">60 CARDS · 12 CAPTAINS · 24 CHARMS · 8 WEATHERS · 7 TIDES</div>
     ${ladderHtml(state)}
     <button type="button" class="big-button" data-action="restart">SWAP HANDS AGAIN ⏎</button>
   </main>`;

@@ -6,7 +6,7 @@
 // playing a card out of HIS hand. Both hands lie face-up, so every trick
 // is a small betrayal you can see coming.
 
-import { buildSixtyCardDeck, CAPTAINS, CHARMS, SUITS, TRICKS_PER_DUEL, HAND_SIZE }
+import { buildSixtyCardDeck, CAPTAINS, CHARMS, SUITS, WEATHERS, TRICKS_PER_DUEL, HAND_SIZE }
   from './card-catalog-sixty.js';
 
 export function makeSeededRandom(seed) {
@@ -35,6 +35,11 @@ export function newVoyage(seed) {
   };
 }
 
+// One of the eight harbor weathers rolls in each tide.
+export function rollWeather(state) {
+  return WEATHERS[Math.floor(state.rand() * WEATHERS.length)];
+}
+
 export function handSizeFor(state) {
   return HAND_SIZE + (state.charms.includes('deep-pockets') ? 1 : 0);
 }
@@ -50,13 +55,17 @@ export function startDuel(state) {
     myHull: 36 + (state.charms.includes('oak-plank') ? 8 : 0),
     hisHull: captain.hull,
     trick: 1, trump: SUITS[Math.floor(state.rand() * 4)].id,
+    weather: rollWeather(state),
+    barnacleShieldReady: state.charms.includes('barnacle-shield'),
     playedByMe: null, playedByCaptain: null, banner: '',
     phase: 'choose', tricksMine: 0, tricksHis: 0, spyglassPeek: null,
   };
   if (state.charms.includes('golden-egg')) state.doubloons += 10;
+  if (state.charms.includes('doubloon-dice')) state.doubloons += 3;
   state.duel = duel;
   state.screen = 'table';
   state.log = [`${captain.name} ${captain.title} sits down. “${captain.line}”`,
+    `${duel.weather.glyph} ${duel.weather.name} — ${duel.weather.text}`,
     'Hands are swapped: the captain plays YOUR hand, you play HIS.'];
   if (state.charms.includes('spyglass')) duel.spyglassPeek = captainPickIndex(state, duel);
   return duel;
@@ -64,12 +73,18 @@ export function startDuel(state) {
 
 export function effectivePower(state, card, owner, trump, otherCard) {
   let power = card.power;
-  const trumpBonus = state.charms.includes('storm-knot') && owner === 'me' ? 6 : 4;
+  const weather = state.duel?.weather?.id;
+  const trumpBonus = weather === 'still-air' ? 0
+    : state.charms.includes('storm-knot') && owner === 'me' ? 6 : 4;
   if (card.suit === trump || card.wonder === 'light') power += trumpBonus;
+  if (weather === 'following-wind' && owner === 'me') power += 2;
+  if (weather === 'headwind' && owner === 'captain') power += 1;
+  if (weather === 'foghorn' && card.wonder) power += 2;
   if (owner === 'me') {
     const suitCharm = { gull: 'gull-feather', anchor: 'iron-anchor', lantern: 'brass-compass', shell: 'pearl-shell' }[card.suit];
     if (suitCharm && state.charms.includes(suitCharm)) power += 2;
     if (card.wonder && state.charms.includes('siren-earplug')) power += 2;
+    if (state.charms.includes('harbor-bell')) power += 1;
   }
   if (card.wonder === 'parrot' && otherCard) power = otherCard.power + 1;
   return power;
@@ -119,6 +134,10 @@ export function playTrick(state, hisHandIndex) {
     if (myPower > hisPower) myPower -= 5; else if (hisPower > myPower) hisPower -= 5;
     notes.push('Fog makes the stronger card forget.');
   }
+  if (duel.weather?.id === 'glass-sea' && myPower !== hisPower) {
+    if (myPower < hisPower) myPower += 2; else hisPower += 2;
+    notes.push('Glass Sea lifts the weaker card by 2.');
+  }
   if (duel.captain.trait === 'foggy' && duel.trick % 2 === 0) { myPower -= 1; notes.push('The Fog Widow dims your card.'); }
   if (duel.captain.trait === 'stormy') { hisPower += 1; notes.push('Mother Tempest rides the storm.'); }
 
@@ -130,9 +149,18 @@ export function playTrick(state, hisHandIndex) {
   if (winner === 'captain' && state.charms.includes('tarred-rope')) damage = Math.max(0, damage - 1);
   if (winner === 'me' && duel.captain.trait === 'armored') damage = Math.max(1, damage - 1);
   if ((mine.wonder === 'wave' && winner === 'me') || (theirs.wonder === 'wave' && winner === 'captain')) damage += 3;
+  if (duel.weather?.id === 'squall' && winner !== 'tie') { damage += 1; notes.push('The Squall adds 1 hull damage.'); }
+  if (winner === 'me' && margin >= 6 && state.charms.includes('powder-keg')) {
+    damage += 3; notes.push('The Powder Keg blows for +3 hull damage!');
+  }
+  if (winner === 'captain' && damage > 0 && duel.barnacleShieldReady) {
+    damage = 0; duel.barnacleShieldReady = false;
+    notes.push('The Barnacle Shield turns the damage aside!');
+  }
 
   let coins = Math.round((mine.power + theirs.power) / 2);
   if (mine.wonder === 'crown' || theirs.wonder === 'crown') coins *= 2;
+  if (duel.weather?.id === 'golden-hour') { coins += 4; notes.push('Golden Hour gilds the trick: +4 doubloons.'); }
 
   if (winner === 'me') {
     duel.hisHull -= damage; duel.tricksMine++; state.tricksWon++;
@@ -166,6 +194,15 @@ export function playTrick(state, hisHandIndex) {
       }
     }
   }
+  if (winner === 'me' && state.charms.includes('sailcloth-patch')) {
+    duel.myHull += 2; notes.push('The Sailcloth Patch mends your hull by 2.');
+  }
+  if (winner === 'me' && mine.wonder && state.charms.includes('kings-ransom')) {
+    state.doubloons += 5; notes.push("The King's Ransom pays +5 doubloons for the wonder.");
+  }
+  if (duel.weather?.id === 'spring-tide') {
+    duel.myHull += 1; duel.hisHull += 1; notes.push('Spring Tide mends both hulls by 1.');
+  }
   if (duel.captain.trait === 'mender') duel.hisHull += 1;
 
   state.log.unshift(duel.banner, ...notes);
@@ -182,6 +219,9 @@ export function nextTrick(state) {
   if (duelOver) return finishDuel(state);
   duel.trick++;
   duel.trump = SUITS[Math.floor(state.rand() * 4)].id;
+  duel.weather = rollWeather(state);
+  if (state.charms.includes('doubloon-dice')) state.doubloons += 3;
+  state.log = [`${duel.weather.glyph} ${duel.weather.name} — ${duel.weather.text}`, ...state.log].slice(0, 6);
   while (duel.myHand.length < handSizeFor(state) && duel.deck.length) duel.myHand.push(duel.deck.pop());
   while (duel.hisHand.length < handSizeFor(state) + 1 && duel.deck.length) duel.hisHand.push(duel.deck.pop());
   duel.playedByMe = null; duel.playedByCaptain = null; duel.banner = '';

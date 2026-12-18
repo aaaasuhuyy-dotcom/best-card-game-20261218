@@ -50,7 +50,8 @@ export function cardHtml(state, card, opts = {}) {
     <div class="card-art">${suitMark(card.suit, suit.deep)}</div>
     <div class="card-name">${esc(card.short)}</div>
     <div class="card-text">${esc(card.text)}</div>
-    ${trump ? '<div class="trump-ribbon">TRUMP +4</div>' : ''}
+    ${trump ? `<div class="trump-ribbon">TRUMP +${state.duel.weather?.id === 'still-air' ? 0
+      : (opts.owner || 'me') === 'me' && state.charms.includes('storm-knot') ? 6 : 4}</div>` : ''}
     ${opts.peeked ? '<div class="peek-tag">HE WILL PLAY THIS</div>' : ''}
     ${opts.keyHint ? `<div class="key-hint">${opts.keyHint}</div>` : ''}`;
   if (opts.playable) {
@@ -67,14 +68,14 @@ function hullBar(label, hull, max, cls) {
 }
 
 function charmRow(state) {
-  if (!state.charms.length) return '<div class="charm-row empty">No charms yet — win a duel, draft one of 18</div>';
+  if (!state.charms.length) return '<div class="charm-row empty">No charms yet — win a duel, draft one of 24</div>';
   return `<div class="charm-row">${state.charms.map((id) => {
     const c = CHARMS.find((x) => x.id === id);
     return `<span class="charm-chip" title="${esc(c.text)}">${c.glyph} ${esc(c.name)}</span>`;
   }).join('')}</div>`;
 }
 
-const SCALE_PLAQUE = '60 CARDS · 12 CAPTAINS · 18 CHARMS · 7 TIDES A DUEL';
+const SCALE_PLAQUE = '60 CARDS · 12 CAPTAINS · 24 CHARMS · 8 WEATHERS · 7 TIDES';
 
 export function renderTitle(state, sampleCards) {
   return `${harborBackdrop()}<main class="screen title-screen">
@@ -87,10 +88,10 @@ export function renderTitle(state, sampleCards) {
     <div class="how-row">
       <div class="how-plaque"><b>1 · READ BOTH HANDS</b><span>Nothing is hidden. Betrayal is face-up.</span></div>
       <div class="how-plaque"><b>2 · PLAY HIS CARDS</b><span>Click a card in the captain\u2019s hand (keys 1–6).</span></div>
-      <div class="how-plaque"><b>3 · SINK 12 CAPTAINS</b><span>Win tricks, crack hulls, draft 18 charms.</span></div>
+      <div class="how-plaque"><b>3 · SINK 12 CAPTAINS</b><span>Win tricks, crack hulls, draft 24 charms.</span></div>
     </div>
     <button type="button" class="big-button" data-action="start">SIT DOWN &amp; SWAP HANDS ⏎</button>
-    <div class="title-foot">Trump suit changes every tide · wonders break the rules · M mutes the gulls</div>
+    <div class="title-foot">Trump suit and harbor weather change every tide · wonders break the rules · M mutes the gulls</div>
   </main>`;
 }
 
@@ -102,8 +103,9 @@ export function renderTable(state) {
   return `${harborBackdrop()}<main class="screen table-screen">
     <header class="ledger-bar">
       <div class="ledger-brand">⚓ THE GILDED GULL</div>
-      <div class="ledger-item">CAPTAIN ${state.captainIndex + 1} OF 12 · <b>${esc(duel.captain.name)}</b></div>
-      <div class="ledger-item tide-clock">TIDE ${duel.trick} OF 7 · TRUMP <b style="color:${trumpSuit.deep}">${esc(trumpSuit.name).toUpperCase()} +4</b></div>
+      <div class="ledger-item">CAPTAIN ${state.captainIndex + 1}/12 · <b>${esc(duel.captain.name)}</b></div>
+      <div class="ledger-item tide-clock">TIDE ${duel.trick}/7 · TRUMP <b style="color:${trumpSuit.deep}">${esc(trumpSuit.name).toUpperCase()} +${duel.weather?.id === 'still-air' ? 0 : state.charms.includes('storm-knot') ? 6 : 4}</b></div>
+      <div class="ledger-item weather-plaque" title="${esc(duel.weather.text)}">${duel.weather.glyph} <b>${esc(duel.weather.name).toUpperCase()}</b> · ${esc(duel.weather.short)}</div>
       <div class="ledger-item">◉ <b>${state.doubloons}</b> DOUBLOONS</div>
       <div class="ledger-item">TRICKS <b>${duel.tricksMine}–${duel.tricksHis}</b></div>
     </header>
