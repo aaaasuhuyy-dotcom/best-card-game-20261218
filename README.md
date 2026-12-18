@@ -27,13 +27,15 @@ while you answer by playing a card out of **his**.
   King Undertow, each sharper at picking from your hand and bending a rule:
   taxes, fog, armor, greed. Seven tides a duel; crack their hull or win
   more tricks.
-- **✦ 24 charms to draft** — win a duel, draft one of three: a Spyglass that
+- **✦ 30 charms to draft** — win a duel, draft one of three: a Spyglass that
   marks the card he will play from your hand, a Storm Knot for +6 trump,
   Deep Pockets for six-card hands, a Barnacle Shield that turns aside the
-  first damage each duel, a Powder Keg for blowout tricks.
-- **☀ 8 harbor weathers** — one rolls in every tide and bends the trick:
+  first damage each duel, a Powder Keg for blowout tricks, a Gull's
+  Bargain that taxes the captain's card, a Trumpet Conch for trump.
+- **☀ 10 harbor weathers** — one rolls in every tide and bends the trick:
   a Following Wind lifts your card, a Golden Hour gilds the doubloons, a
-  Squall adds hull damage, Still Air kills the trump bonus. The weather
+  Squall adds hull damage, Still Air kills the trump bonus, a Lantern
+  Festival lifts every Lantern, Low Tide lifts the small cards. The weather
   plaque sits on the table ledger, so you can read it before you commit.
 - **♬ A bright storybook harbor** — cream paper, sea teal, coral and
   lantern gold; twelve procedural SVG captain portraits (bandanas,

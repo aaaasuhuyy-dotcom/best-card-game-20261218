@@ -23,7 +23,7 @@ export function renderDraft(state) {
   return `${harborBackdrop()}<main class="screen draft-screen">
     <div class="house-sign">⚓ THE GILDED GULL ⚓<small>the charm table</small></div>
     <h2 class="screen-title">${esc(r.captain.name)} is sunk! <span>${r.tricksMine}–${r.tricksHis} tricks · ◉ ${state.doubloons} doubloons</span></h2>
-    <p class="tagline">Draft <strong>one of 24 harbor charms</strong>, then sit down across from
+    <p class="tagline">Draft <strong>one of 30 harbor charms</strong>, then sit down across from
     <strong>${esc(next.name)}</strong> ${esc(next.title)} — he will play your hand next.</p>
     <div class="draft-row">${state.draftOffer.map((c, i) => `
       <button type="button" class="charm-card" data-draft="${c.id}">

@@ -131,8 +131,8 @@ function hullBar(label, hull, max, cls) {
 }
 
 export function charmRow(state) {
-  if (!state.charms.length) return '<div class="charm-row empty">No charms yet — win a duel, draft one of 24</div>';
-  return `<div class="charm-row"><span class="charm-count">CHARMS ${state.charms.length}/24</span>${state.charms.map((id) => {
+  if (!state.charms.length) return `<div class="charm-row empty">No charms yet — win a duel, draft one of ${CHARMS.length}</div>`;
+  return `<div class="charm-row"><span class="charm-count">CHARMS ${state.charms.length}/${CHARMS.length}</span>${state.charms.map((id) => {
     const c = CHARMS.find((x) => x.id === id);
     return `<span class="charm-chip" title="${esc(c.text)}">${c.glyph} ${esc(c.name)}</span>`;
   }).join('')}</div>`;
@@ -160,7 +160,7 @@ function ladderPips(state) {
     <div class="pips-label">${state.captainIndex} OF 12 CAPTAINS SUNK</div>`;
 }
 
-export const SCALE_PLAQUE = '60 CARDS · 12 CAPTAINS · 24 CHARMS · 8 WEATHERS · 7 TIDES';
+export const SCALE_PLAQUE = '60 CARDS · 12 CAPTAINS · 30 CHARMS · 10 WEATHERS · 7 TIDES';
 
 export function renderTitle(state, sampleCards) {
   return `${harborBackdrop()}<main class="screen title-screen">
@@ -174,7 +174,7 @@ export function renderTitle(state, sampleCards) {
     <div class="how-row">
       <div class="how-plaque"><b>1 · READ BOTH HANDS</b><span>Nothing is hidden. Betrayal is face-up.</span></div>
       <div class="how-plaque"><b>2 · PLAY HIS CARDS</b><span>Click a card in the captain\u2019s hand (keys 1–6).</span></div>
-      <div class="how-plaque"><b>3 · SINK 12 CAPTAINS</b><span>Win tricks, crack hulls, draft 24 charms.</span></div>
+      <div class="how-plaque"><b>3 · SINK 12 CAPTAINS</b><span>Win tricks, crack hulls, draft 30 charms.</span></div>
     </div>
     <button type="button" class="big-button" data-action="start">SIT DOWN &amp; SWAP HANDS ⏎</button>
     <div class="title-foot">Trump suit and harbor weather change every tide · wonders break the rules · M mutes the gulls</div>

@@ -35,7 +35,7 @@ export function newVoyage(seed) {
   };
 }
 
-// One of the eight harbor weathers rolls in each tide.
+// One of the ten harbor weathers rolls in each tide.
 export function rollWeather(state) {
   return WEATHERS[Math.floor(state.rand() * WEATHERS.length)];
 }
@@ -52,7 +52,7 @@ export function startDuel(state) {
     captain, deck,
     myHand: deck.splice(0, size),       // the captain plays THESE against you
     hisHand: deck.splice(0, size + 1),  // you play THESE — house edge: one extra of his
-    myHull: 36 + (state.charms.includes('oak-plank') ? 8 : 0),
+    myHull: 36 + (state.charms.includes('oak-plank') ? 8 : 0) + (state.charms.includes('gilded-keel') ? 6 : 0),
     hisHull: captain.hull,
     trick: 1, trump: SUITS[Math.floor(state.rand() * 4)].id,
     weather: rollWeather(state),
@@ -80,11 +80,16 @@ export function effectivePower(state, card, owner, trump, otherCard) {
   if (weather === 'following-wind' && owner === 'me') power += 2;
   if (weather === 'headwind' && owner === 'captain') power += 1;
   if (weather === 'foghorn' && card.wonder) power += 2;
+  if (weather === 'lantern-festival' && card.suit === 'lantern') power += 3;
+  if (weather === 'low-tide' && !card.wonder && card.power <= 4) power += 3;
+  if (owner === 'captain' && state.charms.includes('gulls-bargain')) power -= 1;
   if (owner === 'me') {
     const suitCharm = { gull: 'gull-feather', anchor: 'iron-anchor', lantern: 'brass-compass', shell: 'pearl-shell' }[card.suit];
     if (suitCharm && state.charms.includes(suitCharm)) power += 2;
     if (card.wonder && state.charms.includes('siren-earplug')) power += 2;
     if (state.charms.includes('harbor-bell')) power += 1;
+    if (weather && weather !== 'golden-hour' && state.charms.includes('weather-vane')) power += 2;
+    if ((card.suit === trump || card.wonder === 'light') && state.charms.includes('trumpet-conch')) power += 2;
   }
   if (card.wonder === 'parrot' && otherCard) power = otherCard.power + 1;
   return power;
@@ -199,6 +204,12 @@ export function playTrick(state, hisHandIndex) {
   }
   if (winner === 'me' && mine.wonder && state.charms.includes('kings-ransom')) {
     state.doubloons += 5; notes.push("The King's Ransom pays +5 doubloons for the wonder.");
+  }
+  if (winner === 'me' && margin >= 4 && state.charms.includes('doubloon-net')) {
+    state.doubloons += 3; notes.push('The Doubloon Net hauls in +3 doubloons for the wide win.');
+  }
+  if (winner === 'captain' && state.charms.includes('patchwork-sail')) {
+    duel.myHull += 3; notes.push('The Patchwork Sail mends your hull by 3.');
   }
   if (duel.weather?.id === 'spring-tide') {
     duel.myHull += 1; duel.hisHull += 1; notes.push('Spring Tide mends both hulls by 1.');

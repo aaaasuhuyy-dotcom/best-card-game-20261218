@@ -5,7 +5,7 @@
 // hand and you answer out of his. This program copies game/ and
 // screenshots/ into the output directory and writes dossier.json there
 // with the vendored make.fun library, so the judge reads exactly the
-// 60 cards, 12 captains, 24 charms and 8 harbor weathers that were built.
+// 60 cards, 12 captains, 30 charms and 10 harbor weathers that were built.
 //
 // Local check:  mkdir -p /tmp/out && MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
 
