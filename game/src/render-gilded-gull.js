@@ -69,10 +69,32 @@ function hullBar(label, hull, max, cls) {
 
 function charmRow(state) {
   if (!state.charms.length) return '<div class="charm-row empty">No charms yet — win a duel, draft one of 24</div>';
-  return `<div class="charm-row">${state.charms.map((id) => {
+  return `<div class="charm-row"><span class="charm-count">CHARMS ${state.charms.length}/24</span>${state.charms.map((id) => {
     const c = CHARMS.find((x) => x.id === id);
     return `<span class="charm-chip" title="${esc(c.text)}">${c.glyph} ${esc(c.name)}</span>`;
   }).join('')}</div>`;
+}
+
+// The twist as a harbor sign: two crossed arrows, readable at thumbnail size.
+function swapPlaque(state) {
+  return `<aside class="swap-plaque" aria-label="Swapped hands: you play the captain's cards, he plays yours">
+    <div class="swap-title">⇄ SWAPPED HANDS</div>
+    <div class="swap-row you"><span class="swap-who">YOU</span><span class="swap-arrow">play ↑</span><span class="swap-what">HIS cards</span></div>
+    <div class="swap-row him"><span class="swap-who">CAPTAIN</span><span class="swap-arrow">plays ↓</span><span class="swap-what">YOUR cards</span></div>
+    <div class="swap-note">both hands face-up, nothing hidden</div>
+    ${ladderPips(state)}
+  </aside>`;
+}
+
+// Captain ladder pips: 12 captains, sunk / current / still afloat.
+function ladderPips(state) {
+  const pips = CAPTAINS.map((c, i) => {
+    const cls = i < state.captainIndex ? 'sunk' : i === state.captainIndex ? 'current' : 'afloat';
+    const mark = i < state.captainIndex ? '✓' : i + 1;
+    return `<span class="pip ${cls}" title="${esc(c.name)}">${mark}</span>`;
+  }).join('');
+  return `<div class="ladder-pips" aria-label="Captain ladder: ${state.captainIndex} of 12 sunk">${pips}</div>
+    <div class="pips-label">${state.captainIndex} OF 12 CAPTAINS SUNK</div>`;
 }
 
 const SCALE_PLAQUE = '60 CARDS · 12 CAPTAINS · 24 CHARMS · 8 WEATHERS · 7 TIDES';
@@ -118,6 +140,7 @@ export function renderTable(state) {
       })).join('') || '<div class="no-cards">his hand is empty</div>'}</div>
     </section>
     <section class="table-center">
+      ${swapPlaque(state)}
       <div class="played-slot">
         <div class="slot-plaque">YOU PLAYED<br><small>from his hand</small></div>
         ${duel.playedByMe ? cardHtml(state, duel.playedByMe, { owner: 'me', big: true }) : '<div class="slot-empty">?</div>'}
@@ -150,7 +173,7 @@ export function renderTable(state) {
     <footer class="table-foot">
       ${charmRow(state)}
       <div class="scale-plaque small">${SCALE_PLAQUE}</div>
-      <div class="log-line">${esc(state.log[1] || state.log[0] || '')}</div>
+      <div class="log-line">⚓ HARBOR LOG · ${esc(state.log[1] || state.log[0] || '')}</div>
     </footer>
   </main>`;
 }
