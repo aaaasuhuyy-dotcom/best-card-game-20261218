@@ -173,7 +173,7 @@ export function renderTitle(state, sampleCards) {
     <div class="scale-plaque">${SCALE_PLAQUE}</div>
     <div class="how-row">
       <div class="how-plaque"><b>1 · READ BOTH HANDS</b><span>Nothing is hidden. Betrayal is face-up.</span></div>
-      <div class="how-plaque"><b>2 · PLAY HIS CARDS</b><span>Click a card in the captain\u2019s hand (keys 1–6).</span></div>
+      <div class="how-plaque"><b>2 · PLAY HIS CARDS</b><span>Click a card in his hand <span style="white-space:nowrap">(keys 1–6)</span>.</span></div>
       <div class="how-plaque"><b>3 · SINK 12 CAPTAINS</b><span>Win tricks, crack hulls, draft 30 charms.</span></div>
     </div>
     <button type="button" class="big-button" data-action="start">SIT DOWN &amp; SWAP HANDS ⏎</button>

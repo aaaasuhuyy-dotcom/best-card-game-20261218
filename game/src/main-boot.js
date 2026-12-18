@@ -89,7 +89,7 @@ function stageCover() {
   duel.phase = 'reveal';
   duel.banner = 'HE PLAYED THE ADMIRAL OF GULLS FROM YOUR HAND — AND STILL LOST THE TRICK!';
   duel.lastReport = { winner: 'me', myPower: 19, hisPower: 12 };
-  state.log = [duel.banner, '☀ Golden Hour +4 doubloons · Trump Lanterns +4 · the Mirror is still in his hand…'];
+  state.log = [duel.banner, '☀ Golden Hour +4 · Trump Lanterns +4'];
 }
 
 function stageDraft() {
